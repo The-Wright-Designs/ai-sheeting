@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Metadata } from "next";
 
 import ContactForm from "@/_components/contact/contact-form-component";
-import ClientSideImageComponent from "@/_components/pages/free-quote/client-side-image-component";
+import PageWrapper from "@/_lib/utils/page-wrapper";
 
 export const metadata: Metadata = {
   title: "Free Roof Inspection Quote - A&I Sheeting",
@@ -24,31 +24,29 @@ export const metadata: Metadata = {
 
 const FreeQuote = () => {
   return (
-    <>
-      <main>
-        <h1 className="mb-10 tabletLarge:text-left">
-          Free Roof Inspection Quote
-        </h1>
-        <div className="grid gap-x-14 tabletLarge:grid-cols-2">
-          <div className="flex flex-col gap-y-10">
-            <p className="italic">
+    <main>
+      <PageWrapper cssClasses="grid gap-10 py-15 min-[1000px]:grid-cols-2">
+        <div className="flex flex-col gap-10">
+          <h1 className="text-left uppercase">Free Roof Inspection</h1>
+          <div className="flex flex-col gap-5">
+            <p className="text-justify">
               Please fill in the form below and we&apos;ll get back to you about
               your Free Roof Inspection...
             </p>
-            <ContactForm freeQuote />
-            <ClientSideImageComponent />
+            <ContactForm freeQuote quoteForm />
           </div>
+        </div>
+        <div className="relative hidden overflow-hidden rounded-2xl min-[1000px]:block">
           <Image
             src="/images/projects/old-website/IMG_1151.jpg"
             alt="A&I Sheeting - Free Roof Inspection Quote"
-            width={750}
-            height={938}
-            loading="eager"
-            className="hidden object-cover h-full w-full tabletLarge:block"
+            fill
+            priority
+            className="object-cover"
           />
         </div>
-      </main>
-    </>
+      </PageWrapper>
+    </main>
   );
 };
 

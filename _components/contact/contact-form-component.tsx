@@ -12,12 +12,14 @@ import { sendEmail } from "@/_actions/send-email-actions";
 interface Props {
   cssClasses?: string;
   freeQuote?: boolean;
+  quoteForm?: boolean;
 }
 
 const fieldClasses =
   "w-full rounded-md bg-skyBlue px-4 italic text-blue placeholder:text-blue/50";
 
-const ContactForm = ({ cssClasses, freeQuote }: Props) => {
+const ContactForm = ({ cssClasses, freeQuote, quoteForm }: Props) => {
+  const labelColor = quoteForm ? "text-white" : "text-blue";
   const { executeRecaptcha } = useGoogleReCaptcha();
   const [showEmailSubmitted, setShowEmailSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -35,10 +37,15 @@ const ContactForm = ({ cssClasses, freeQuote }: Props) => {
       <div
         ref={cardRef}
         className={classNames(
-          "flex flex-col gap-5 rounded-2xl p-5 min-[1000px]:p-7",
+          "flex flex-col gap-5",
+          quoteForm
+            ? "-mx-7 px-5 py-10 min-[1000px]:mx-0 min-[1000px]:rounded-2xl"
+            : "rounded-2xl p-5 min-[1000px]:p-7",
           showEmailSubmitted
             ? "min-h-[400px] items-center justify-center bg-skyBlue text-center"
-            : "bg-white",
+            : quoteForm
+              ? "bg-blue"
+              : "bg-white",
         )}
       >
         {showEmailSubmitted ? (
@@ -52,9 +59,11 @@ const ContactForm = ({ cssClasses, freeQuote }: Props) => {
           </>
         ) : (
           <>
-            <h3 className="text-[24px] font-semibold text-blue">
-              Get In Touch
-            </h3>
+            {!quoteForm && (
+              <h3 className="text-[24px] font-semibold text-blue">
+                Get In Touch
+              </h3>
+            )}
             <form
               className="flex flex-col gap-5"
               action={async (formData) => {
@@ -96,7 +105,7 @@ const ContactForm = ({ cssClasses, freeQuote }: Props) => {
               <input type="hidden" name="_honey" className="hidden" />
 
               <label htmlFor="emailAddress" className="flex flex-col gap-2">
-                <span className="text-blue">Email:</span>
+                <span className={labelColor}>Email:</span>
                 <input
                   type="email"
                   id="emailAddress"
@@ -109,7 +118,7 @@ const ContactForm = ({ cssClasses, freeQuote }: Props) => {
               </label>
 
               <label htmlFor="fullName" className="flex flex-col gap-2">
-                <span className="text-blue">Name:</span>
+                <span className={labelColor}>Name:</span>
                 <input
                   type="text"
                   id="fullName"
@@ -122,12 +131,16 @@ const ContactForm = ({ cssClasses, freeQuote }: Props) => {
               </label>
 
               <label htmlFor="message" className="flex flex-col gap-2">
-                <span className="text-blue">Message:</span>
+                <span className={labelColor}>Message:</span>
                 <textarea
                   id="message"
                   name="message"
                   placeholder="Type your message here..."
-                  className={classNames(fieldClasses, "py-4")}
+                  className={classNames(
+                    fieldClasses,
+                    "py-4",
+                    quoteForm && "h-[180px]",
+                  )}
                   required
                   rows={3}
                 />
@@ -142,18 +155,23 @@ const ContactForm = ({ cssClasses, freeQuote }: Props) => {
               <div className="flex flex-col gap-2">
                 <ButtonType
                   disabled={isSubmitting}
-                  primaryButton
-                  cssClasses="mb-2 desktop:w-[240px]"
+                  primaryButton={!quoteForm}
+                  cssClasses={classNames("mt-3 mb-2 desktop:w-[240px]")}
                 >
                   Submit
                 </ButtonType>
 
-                <p className="text-center text-[12px] text-blue desktop:text-left">
+                <p
+                  className={classNames(
+                    "text-center text-[12px] desktop:text-left",
+                    labelColor,
+                  )}
+                >
                   This site is protected by reCAPTCHA and the Google{" "}
                   <Link
                     href="https://policies.google.com/privacy"
                     target="_blank"
-                    className="text-[12px] underline"
+                    className={classNames("text-[12px] underline", labelColor)}
                   >
                     Privacy Policy
                   </Link>{" "}
@@ -161,7 +179,7 @@ const ContactForm = ({ cssClasses, freeQuote }: Props) => {
                   <Link
                     href="https://policies.google.com/terms"
                     target="_blank"
-                    className="text-[12px] underline"
+                    className={classNames("text-[12px] underline", labelColor)}
                   >
                     Terms of Service
                   </Link>{" "}
