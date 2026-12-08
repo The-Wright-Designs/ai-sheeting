@@ -44,8 +44,8 @@ const ShowPhoneNumber = ({
         aria-label="Show phone number"
       >
         {showSpinnerPhone ? (
-          <div className="pt-1">
-            <div className="spinner"></div>
+          <div>
+            <div className="spinner spinner-navy"></div>
           </div>
         ) : (
           showPhone

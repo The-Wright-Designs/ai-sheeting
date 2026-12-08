@@ -6,13 +6,16 @@ import PageWrapper from "@/_lib/utils/page-wrapper";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Home - A&I Sheeting",
+  title: {
+    absolute: "A&I Sheeting | Industrial Roofing Solutions in Johannesburg",
+  },
   description:
-    "First established in 1976, with a combined in-house experience of over 100 years,  A&I specialises in providing Industrial roofing solutions for Gauteng and beyond. We offer professional assistance in the refurbishment, replacement and redesign of roofing, insulation, cladding, gutters (Steel box gutters and eave gutters), downpipes, ventilation, asbestos removal, waterproofing and coating systems to suit the building as well as its user.",
+    "Industrial roofing specialists in Johannesburg since 1976. Roof refurbishment, replacement, waterproofing, insulation, gutters and asbestos removal for warehouses and factories across Gauteng.",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Home - A&I Sheeting",
+    title: "A&I Sheeting | Industrial Roofing Solutions in Johannesburg",
     description:
-      "First established in 1976, with a combined in-house experience of over 100 years,  A&I specialises in providing Industrial roofing solutions for Gauteng and beyond. We offer professional assistance in the refurbishment, replacement and redesign of roofing, insulation, cladding, gutters (Steel box gutters and eave gutters), downpipes, ventilation, asbestos removal, waterproofing and coating systems to suit the building as well as its user.",
+      "Industrial roofing specialists in Johannesburg since 1976. Roof refurbishment, replacement, waterproofing, insulation, gutters and asbestos removal for warehouses and factories across Gauteng.",
     type: "website",
     locale: "en_ZA",
     siteName: "A&I Sheeting",

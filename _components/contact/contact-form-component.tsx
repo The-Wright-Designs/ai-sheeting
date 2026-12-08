@@ -156,6 +156,7 @@ const ContactForm = ({ cssClasses, freeQuote, quoteForm }: Props) => {
                 <ButtonType
                   disabled={isSubmitting}
                   primaryButton={!quoteForm}
+                  navySpinner={quoteForm}
                   cssClasses={classNames("mt-3 mb-2 desktop:w-[240px]")}
                 >
                   Submit

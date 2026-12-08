@@ -119,6 +119,11 @@ html {
   animation-delay: 0.5s;
 }
 
+.spinner-navy::before,
+.spinner-navy::after {
+  border-top-color: #293458;
+}
+
 @keyframes spin {
   from {
     transform: rotate(0deg);

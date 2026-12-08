@@ -16,6 +16,7 @@ const AboutComponent = () => {
             src="/images/about-image-1.jpg"
             alt="A&I Sheeting team"
             fill
+            sizes="(min-width: 1000px) 50vw, 100vw"
             className="object-cover"
           />
         </div>
@@ -31,6 +32,7 @@ const AboutComponent = () => {
             src="/images/about-image-2.jpg"
             alt="Industrial roof"
             fill
+            sizes="100vw"
             className="object-cover"
           />
         </div>

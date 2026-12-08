@@ -43,8 +43,8 @@ const ShowEmailAddress = ({
         aria-label="Show email address"
       >
         {showSpinnerEmail ? (
-          <div className="pt-1">
-            <div className="spinner"></div>
+          <div className="">
+            <div className="spinner spinner-navy"></div>
           </div>
         ) : (
           showEmail

@@ -9,6 +9,7 @@ const HeroComponent = () => {
           src="/images/hero-image.jpg"
           alt="A&I Sheeting team"
           fill
+          sizes="(min-width: 1280px) 1280px, 100vw"
           priority
           className="object-cover desktop:object-[center_74%]"
         />

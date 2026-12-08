@@ -20,11 +20,27 @@ interface Props {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.roofrefurb.co.za"),
-  title: "A&I Sheeting",
+  title: {
+    default: "A&I Sheeting | Industrial Roofing Solutions in Johannesburg",
+    template: "%s | A&I Sheeting",
+  },
   description:
-    "First established in 1976, with a combined in-house experience of over 100 years,  A&I specialises in providing Industrial roofing solutions for Gauteng and beyond. We offer professional assistance in the refurbishment, replacement and redesign of roofing, insulation, cladding, gutters (Steel box gutters and eave gutters), downpipes, ventilation, asbestos removal, waterproofing and coating systems to suit the building as well as its user.",
+    "Industrial roofing specialists in Johannesburg since 1976. Roof refurbishment, replacement, waterproofing, insulation, gutters and asbestos removal for warehouses and factories across Gauteng.",
   keywords:
-    "A&I Sheeting, AI sheeting, roof refurbishers, johannesburg, Industrial roofing solutions, roof refurbishment, roof replacement,redesign roof, roofing, insulation, cladding, gutters, Steel box gutters, eave gutters, downpipes, ventilation, asbestos removal, waterproofing, coating systems, Gauteng, South Africa",
+    "A&I Sheeting, AI sheeting, roof refurbishers, Johannesburg, industrial roofing solutions, roof refurbishment, roof replacement, roof redesign, roofing, insulation, cladding, gutters, steel box gutters, eave gutters, downpipes, ventilation, asbestos removal, waterproofing, coating systems, free roof inspection, Gauteng, South Africa",
+  openGraph: {
+    type: "website",
+    locale: "en_ZA",
+    siteName: "A&I Sheeting",
+    images: [
+      {
+        url: "/open-graph-image.webp",
+        width: 1280,
+        height: 720,
+        alt: "A&I Sheeting - Industrial Roofing Solutions in Johannesburg",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: Props) {

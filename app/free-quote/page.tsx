@@ -5,15 +5,18 @@ import ContactForm from "@/_components/contact/contact-form-component";
 import PageWrapper from "@/_lib/utils/page-wrapper";
 
 export const metadata: Metadata = {
-  title: "Free Roof Inspection Quote - A&I Sheeting",
+  title: "Free Roof Inspection",
+  description:
+    "Book a free roof inspection with A&I Sheeting. Our Johannesburg team assesses leaks, damage and roof condition for industrial warehouses and factories across Gauteng.",
+  alternates: { canonical: "/free-quote" },
   openGraph: {
-    title: "Free Roof Inspection Quote - A&I Sheeting",
+    title: "Free Roof Inspection | A&I Sheeting",
     description:
-      "First established in 1976, with a combined in-house experience of over 100 years,  A&I specialises in providing Industrial roofing solutions for Gauteng and beyond. We offer professional assistance in the refurbishment, replacement and redesign of roofing, insulation, cladding, gutters (Steel box gutters and eave gutters), downpipes, ventilation, asbestos removal, waterproofing and coating systems to suit the building as well as its user.",
+      "Book a free roof inspection with A&I Sheeting. Our Johannesburg team assesses leaks, damage and roof condition for industrial warehouses and factories across Gauteng.",
     type: "website",
     locale: "en_ZA",
     siteName: "A&I Sheeting",
-    url: "https://www.roofrefub.co.za/free-quote",
+    url: "https://www.roofrefurb.co.za/free-quote",
     images: [
       {
         url: "/images/projects/old-website/IMG_1151.jpg",
@@ -41,6 +44,7 @@ const FreeQuote = () => {
             src="/images/projects/old-website/IMG_1151.jpg"
             alt="A&I Sheeting - Free Roof Inspection Quote"
             fill
+            sizes="50vw"
             priority
             className="object-cover"
           />

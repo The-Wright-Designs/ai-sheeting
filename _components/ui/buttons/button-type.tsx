@@ -18,6 +18,7 @@ const ButtonType = ({
   type = "submit",
   disabled = false,
   primaryButton = false,
+  navySpinner = false,
   ariaLabel,
   title,
 }: ButtonProps) => {
@@ -36,7 +37,9 @@ const ButtonType = ({
       <span className={buttonFaceStyles(disabled, pending, primaryButton)}>
         {pending && type === "submit" ? (
           <span className="flex flex-1 py-0.5 items-center justify-center">
-            <span className="spinner"></span>
+            <span
+              className={classNames("spinner", navySpinner && "spinner-navy")}
+            ></span>
           </span>
         ) : (
           <>
