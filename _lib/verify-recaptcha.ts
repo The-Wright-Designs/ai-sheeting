@@ -24,14 +24,6 @@ export async function verifyRecaptchaToken(
 
     const data = await response.json();
 
-    if (!data.success || data.score < 0.6) {
-      console.error("reCAPTCHA debug:", {
-        errorCodes: data["error-codes"],
-        score: data.score,
-        hostname: data.hostname,
-      });
-    }
-
     if (!data.success) {
       return {
         success: false,
