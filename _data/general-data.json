@@ -4,18 +4,50 @@
       {
         "title": "Roof & structure",
         "icon": "Roof",
-        "items": ["Roofing", "Roofing Systems", "Refurbishment", "Asbestos removal"]
+        "items": [
+          "Roofing",
+          "Roofing Systems",
+          "Refurbishment",
+          "Asbestos removal"
+        ]
       },
       {
         "title": "Protection & finishes",
         "icon": "Paintbrush",
-        "items": ["Waterproofing", "Insulation", "Chromadek", "Industrial Roof Coating"]
+        "items": [
+          "Waterproofing",
+          "Insulation",
+          "Chromadek",
+          "Industrial Roof Coating"
+        ]
       },
       {
         "title": "Repairs & care",
         "icon": "Wrench",
-        "items": ["Leaks", "Gutters", "Remedial Solutions", "Gutter Maintenance"]
+        "items": [
+          "Leaks",
+          "Gutters",
+          "Remedial Solutions",
+          "Gutter Maintenance"
+        ]
       }
+    ],
+    "portfolio": [
+      "/images/portfolio/portfolio-image-2.jpg",
+      "/images/portfolio/portfolio-image-4.jpg",
+      "/images/portfolio/portfolio-image-11.jpg",
+      "/images/portfolio/portfolio-image-7.jpg",
+      "/images/portfolio/portfolio-image-13.jpg",
+      "/images/portfolio/portfolio-image-10.jpg",
+      "/images/portfolio/portfolio-image-12.jpg",
+      "/images/portfolio/portfolio-image-1.jpg",
+      "/images/portfolio/portfolio-image-8.jpg",
+      "/images/portfolio/portfolio-image-15.jpg",
+      "/images/portfolio/portfolio-image-14.jpg",
+      "/images/portfolio/portfolio-image-3.jpg",
+      "/images/portfolio/portfolio-image-6.jpg",
+      "/images/portfolio/portfolio-image-9.jpg",
+      "/images/portfolio/portfolio-image-5.jpg"
     ],
     "contactUs": {
       "phones": ["+27 11 485 1782", "+27 11 485 1783"],

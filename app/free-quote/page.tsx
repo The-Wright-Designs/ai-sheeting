@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     url: "https://www.roofrefurb.co.za/free-quote",
     images: [
       {
-        url: "/images/projects/old-website/IMG_1151.jpg",
+        url: "/images/portfolio/portfolio-image-10.jpg",
       },
     ],
   },
@@ -41,7 +41,7 @@ const FreeQuote = () => {
         </div>
         <div className="relative hidden overflow-hidden rounded-2xl min-[1000px]:block">
           <Image
-            src="/images/projects/old-website/IMG_1151.jpg"
+            src="/images/portfolio/portfolio-image-10.jpg"
             alt="A&I Sheeting - Free Roof Inspection Quote"
             fill
             sizes="50vw"

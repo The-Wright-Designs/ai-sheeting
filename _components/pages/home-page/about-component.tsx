@@ -54,7 +54,7 @@ const AboutComponent = () => {
           <ButtonLink href="/free-quote" primaryButton cssClasses="flex-1">
             Get A Free Roof Inspection
           </ButtonLink>
-          <ButtonLink href="/projects" primaryButton cssClasses="flex-1">
+          <ButtonLink href="/#projects" primaryButton cssClasses="flex-1">
             View Our Projects
           </ButtonLink>
         </div>

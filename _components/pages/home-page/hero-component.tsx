@@ -25,7 +25,7 @@ const HeroComponent = () => {
                 src="/50-years-stamp-white.png"
                 alt="Celebrating 50 years of roofing excellence, established 1976"
                 width={486}
-                height={486}
+                height={487}
                 className="h-auto w-[228px] tablet:w-[486px] desktop:max-w-none"
               />
             </div>
