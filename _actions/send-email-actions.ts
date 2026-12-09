@@ -9,6 +9,7 @@ interface EmailTemplateData {
   email: string;
   phone: string;
   message: string;
+  freeQuote: boolean;
 }
 
 interface MailOptions {
@@ -44,6 +45,8 @@ export async function sendEmail(
       const phone = formData.get("phone")?.toString() || "";
       const message = formData.get("message")?.toString() || "";
 
+      const freeQuote = formData.get("freeQuote") === "true";
+
       if (!name.trim() || !email.trim() || !message.trim()) {
         return {
           success: false,
@@ -56,6 +59,7 @@ export async function sendEmail(
         email,
         phone,
         message,
+        freeQuote,
       } as EmailTemplateData);
 
       const transporter = nodemailer.createTransport({
@@ -72,7 +76,9 @@ export async function sendEmail(
       const mailOptions: MailOptions = {
         from: process.env.SMTP_USER as string,
         to: process.env.SMTP_SEND_TO as string,
-        subject: "Website form submission - A&I Sheeting",
+        subject: freeQuote
+          ? "Free Roof Inspection enquiry - A&I Sheeting"
+          : "Website form submission - A&I Sheeting",
         replyTo: email,
         html: emailHtmlContent,
       };

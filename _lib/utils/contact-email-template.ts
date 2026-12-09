@@ -3,6 +3,7 @@ interface EmailTemplateProps {
   email: string;
   phone?: string;
   message: string;
+  freeQuote?: boolean;
 }
 
 export const contactEmailTemplate = ({
@@ -10,13 +11,18 @@ export const contactEmailTemplate = ({
   email,
   phone,
   message,
+  freeQuote,
 }: EmailTemplateProps) => {
+  const heading = freeQuote
+    ? "Free Roof Inspection enquiry"
+    : "Contact Form Submission";
+
   return `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>A&I Sheeting - Contact Form Submission</title>
+    <title>A&I Sheeting - ${heading}</title>
     <style>
       .container { max-width: 600px; margin: 0 auto; font-family: Arial, sans-serif; }
       .header { background-color: #293458; color: white; padding: 1rem; }
@@ -33,7 +39,7 @@ export const contactEmailTemplate = ({
       </div>
 
       <div class="content">
-        <h2>Contact Form Submission</h2>
+        <h2>${heading}</h2>
 
         <div class="field">
           <span class="label">Name:</span>

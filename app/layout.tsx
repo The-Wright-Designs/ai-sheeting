@@ -52,7 +52,7 @@ export default function RootLayout({ children }: Props) {
   };
   return (
     <html lang="en" data-scroll-behavior="smooth" className={openSans.variable}>
-      <body>
+      <body className="overflow-x-clip">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

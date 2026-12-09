@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import classNames from "classnames";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
@@ -11,14 +10,13 @@ import { sendEmail } from "@/_actions/send-email-actions";
 
 interface Props {
   cssClasses?: string;
-  freeQuote?: boolean;
   quoteForm?: boolean;
 }
 
 const fieldClasses =
   "w-full rounded-md bg-skyBlue px-4 italic text-blue placeholder:text-blue/50";
 
-const ContactForm = ({ cssClasses, freeQuote, quoteForm }: Props) => {
+const ContactForm = ({ cssClasses, quoteForm }: Props) => {
   const labelColor = quoteForm ? "text-white" : "text-blue";
   const { executeRecaptcha } = useGoogleReCaptcha();
   const [showEmailSubmitted, setShowEmailSubmitted] = useState(false);
@@ -103,6 +101,9 @@ const ContactForm = ({ cssClasses, freeQuote, quoteForm }: Props) => {
               }}
             >
               <input type="hidden" name="_honey" className="hidden" />
+              {quoteForm && (
+                <input type="hidden" name="freeQuote" value="true" />
+              )}
 
               <label htmlFor="emailAddress" className="flex flex-col gap-2">
                 <span className={labelColor}>Email:</span>
@@ -191,16 +192,6 @@ const ContactForm = ({ cssClasses, freeQuote, quoteForm }: Props) => {
           </>
         )}
       </div>
-      <Image
-        src="/images/projects/old-website/20180720_113017.jpg"
-        alt="A&I Sheeting - Contact Us"
-        width={700}
-        height={875}
-        className={classNames(
-          "h-[450px] w-full rounded-2xl object-cover",
-          freeQuote ? "hidden" : "hidden tablet:block",
-        )}
-      />
     </div>
   );
 };

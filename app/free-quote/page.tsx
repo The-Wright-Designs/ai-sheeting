@@ -36,7 +36,7 @@ const FreeQuote = () => {
               Please fill in the form below and we&apos;ll get back to you about
               your Free Roof Inspection...
             </p>
-            <ContactForm freeQuote quoteForm />
+            <ContactForm quoteForm />
           </div>
         </div>
         <div className="relative hidden overflow-hidden rounded-2xl min-[1000px]:block">

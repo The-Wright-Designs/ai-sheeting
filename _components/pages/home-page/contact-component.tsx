@@ -12,10 +12,7 @@ const ContactComponent = () => {
         <ContactInfo />
         <div className="flex flex-col gap-10 min-[1000px]:flex-row-reverse">
           <ContactMap cssClasses="aspect-square w-full rounded-2xl min-[600px]:aspect-video min-[1000px]:aspect-auto min-[1000px]:w-auto min-[1000px]:flex-1" />
-          <ContactForm
-            freeQuote
-            cssClasses="min-[1000px]:flex-1 desktop:w-[620px] desktop:flex-none"
-          />
+          <ContactForm cssClasses="min-[1000px]:flex-1 desktop:w-[620px] desktop:flex-none" />
         </div>
       </PageWrapper>
     </section>
